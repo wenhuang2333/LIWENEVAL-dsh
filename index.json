@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "title": {
+    "en": "LIWENEVAL DSH Plugin Index",
+    "zh": "LIWENEVAL DeepSeek Harness 插件索引"
+  },
+  "description": {
+    "en": "Official DeepSeek Harness plugin index for liweneval-dsh (FO-LTLf+P verification, RV-LTLf guardrail, MCP chaos, and cluster-aware statistical regression gate).",
+    "zh": "liweneval-dsh 官方 DeepSeek Harness 插件索引（FO-LTLf+P 轨迹验证、RV-LTLf 运行时护栏、MCP 混沌模拟与聚类感知统计回归门禁）。"
+  },
+  "metadata": {
+    "categories": {
+      "evaluation": {
+        "title": {
+          "en": "Evaluation & Safety",
+          "zh": "评测与安全"
+        }
+      }
+    },
+    "labels": {
+      "ltlf": {
+        "title": {
+          "en": "FO-LTLf+P",
+          "zh": "FO-LTLf+P"
+        }
+      },
+      "guardrail": {
+        "title": {
+          "en": "Guardrail",
+          "zh": "运行时护栏"
+        }
+      },
+      "chaos": {
+        "title": {
+          "en": "MCP Chaos",
+          "zh": "MCP 混沌"
+        }
+      },
+      "moonbit": {
+        "title": {
+          "en": "MoonBit",
+          "zh": "MoonBit"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "liweneval-dsh",
+      "title": {
+        "en": "LIWENEVAL Verification & Guardrail",
+        "zh": "LIWENEVAL 轨迹验证与护栏"
+      },
+      "description": {
+        "en": "Deterministic FO-LTLf+P trajectory verification, live RV-LTLf runtime guardrail, MCP chaos simulator, and cluster-aware statistical regression gate for DeepSeek Harness.",
+        "zh": "为 DeepSeek Harness 提供确定性 FO-LTLf+P 轨迹验证、实时 RV-LTLf 运行时护栏、MCP 混沌模拟与聚类感知统计回归门禁。"
+      },
+      "icon": "icon.svg",
+      "author": "wenhuang2333",
+      "homepage": "https://github.com/wenhuang2333/LIWENEVAL-dsh#readme",
+      "repository": {
+        "url": "https://github.com/wenhuang2333/LIWENEVAL-dsh"
+      },
+      "metadata": {
+        "category": "evaluation",
+        "keywords": [
+          "dsh-plugin",
+          "deepseek-harness",
+          "deepseek-harness-plugin",
+          "cordis",
+          "liweneval",
+          "liweneval-dsh",
+          "ltlf",
+          "rv-ltlf",
+          "guardrail",
+          "agent-eval",
+          "mcp-chaos",
+          "statistics",
+          "moonbit"
+        ],
+        "labels": [
+          "ltlf",
+          "guardrail",
+          "chaos",
+          "moonbit"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1798278384,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/wenhuang2333/LIWENEVAL-dsh",
+            "commit": "b148a1d6418cb99225adb4668f01325f1de93d0e"
+          },
+          "engines": {
+            "dsh": ">=0.2.2 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}
