@@ -87,6 +87,18 @@
       },
       "versions": [
         {
+          "version": "0.1.2",
+          "publishTimestamp": 1798284812,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/wenhuang2333/LIWENEVAL-dsh",
+            "commit": "2c73d5c67fb42899279a88a432d9c27169e53161"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.2 <0.3.0"
+          }
+        },
+        {
           "version": "0.1.1",
           "publishTimestamp": 1798278384,
           "source": {
