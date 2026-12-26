@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LIWENEVAL Engine Service",
+    "description": "Loads the prebuilt MoonBit kernel, built-in policies, and bounded LRU session recorder."
+  }
+}

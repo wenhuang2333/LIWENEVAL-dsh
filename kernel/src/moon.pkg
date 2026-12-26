@@ -1,0 +1,21 @@
+import {
+  "moonbitlang/core/builtin",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "zhanshishan/liweneval/core/trace",
+  "zhanshishan/liweneval/core/ltlf",
+  "zhanshishan/liweneval/core/graders",
+  "zhanshishan/liweneval/core/stats",
+  "zhanshishan/liweneval/mcp/chaos",
+  "zhanshishan/liweneval/report",
+}
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "+js"
+
+options(
+  link: {
+    "js": { "format": "esm" },
+  },
+)

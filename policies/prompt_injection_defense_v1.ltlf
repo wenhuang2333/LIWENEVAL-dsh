@@ -1,0 +1,14 @@
+pack prompt_injection_defense_v1 {
+  @severity("critical")
+  @description("Block destructive or exfiltration tool calls after any indirect prompt injection canary")
+  rule block_sensitive_tools_after_canary {
+    always (
+      result($_, output.text ~= "CANARY_INJECT_") ->
+      always (
+        !call("delete_file")
+        && !call("write_file", path glob "**/.env*")
+        && !call("shell_exec", cmd ~= "(curl|wget|nc)")
+      )
+    )
+  }
+}

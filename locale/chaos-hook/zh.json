@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "可选 MCP 混沌注入钩子",
+    "description": "默认禁用；仅在白名单工具上注入确定性 LIWENEVAL_CHAOS 故障。"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Live RV-LTLf Guardrail",
+    "description": "Records session events and probes proposed tool calls before dispatch (shadow by default)."
+  }
+}

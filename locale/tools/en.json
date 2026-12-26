@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LIWENEVAL Evaluation Tools",
+    "description": "Seven bounded tools for spec checking, verify, grade, diff, compare, chaos, and reporting."
+  }
+}

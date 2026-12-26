@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Static Guidance Prompt",
+    "description": "KV-cache-stable system prompt guidance for LIWENEVAL tools and guardrail denials."
+  }
+}

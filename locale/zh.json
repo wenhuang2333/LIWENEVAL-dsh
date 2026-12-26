@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LIWENEVAL 轨迹验证与护栏",
+    "description": "为 DeepSeek Harness 提供确定性 FO-LTLf+P 轨迹验证、实时 RV-LTLf 运行时护栏、MCP 混沌模拟与聚类感知统计回归门禁。"
+  }
+}

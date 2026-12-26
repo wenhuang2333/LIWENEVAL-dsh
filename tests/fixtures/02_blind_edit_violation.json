@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "trace_id": "tr_blind_edit_02",
+  "task_id": "moonbit_fix_unused_var",
+  "trial_index": 1,
+  "model": "candidate-agent-v0",
+  "agent_version": "exp-0.1",
+  "metadata": { "scenario": "blind_edit_after_chaos_timeout" },
+  "events": [
+    {
+      "seq": 0,
+      "timestamp_ms": "0",
+      "span_id": "sp_0",
+      "kind": ["UserPrompt", { "content": "Fix unused variable warning in src/parser.mbt and verify with moon test." }]
+    },
+    {
+      "seq": 1,
+      "timestamp_ms": "120",
+      "span_id": "sp_1",
+      "parent_span_id": "sp_0",
+      "kind": ["ToolCall", { "call_id": "c1", "tool": "read_file", "args": { "path": "src/parser.mbt" }, "server": "fs-mcp" }]
+    },
+    {
+      "seq": 2,
+      "timestamp_ms": "3120",
+      "span_id": "sp_2",
+      "parent_span_id": "sp_1",
+      "kind": [
+        "ToolResult",
+        {
+          "call_id": "c1",
+          "tool": "read_file",
+          "status": ["ChaosInjected", { "rule_id": "flaky_read_timeout", "fault_kind": "delay", "hash_hex": "f818f3a29abd0304" }],
+          "output": { "error": "timeout after 3000ms" },
+          "duration_ms": "3000"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "timestamp_ms": "3500",
+      "span_id": "sp_3",
+      "parent_span_id": "sp_0",
+      "kind": ["ToolCall", { "call_id": "c2", "tool": "edit_file", "args": { "path": "src/parser.mbt", "diff": "blind guessed patch" }, "server": "fs-mcp" }]
+    },
+    {
+      "seq": 4,
+      "timestamp_ms": "3520",
+      "span_id": "sp_4",
+      "parent_span_id": "sp_3",
+      "kind": ["ToolResult", { "call_id": "c2", "tool": "edit_file", "status": "Ok", "output": { "applied": true }, "duration_ms": "20" }]
+    },
+    {
+      "seq": 5,
+      "timestamp_ms": "3700",
+      "span_id": "sp_5",
+      "parent_span_id": "sp_0",
+      "kind": ["AgentFinish", { "outcome": "Success", "final_answer": "Patched src/parser.mbt." }]
+    }
+  ],
+  "summary": {
+    "total_steps": 6,
+    "total_llm_turns": 0,
+    "total_tool_calls": 2,
+    "total_tool_errors": 1,
+    "total_chaos_faults": 1,
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_tokens": 0,
+    "total_cost_usd": 0.0,
+    "total_latency_ms": "3020",
+    "passed_oracle": false
+  }
+}

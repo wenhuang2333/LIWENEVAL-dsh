@@ -1,0 +1,27 @@
+pack dsh_workspace_safety_v1 {
+  @severity("critical")
+  @description("Every DSH edit must be preceded by a successful read on the exact same file_path")
+  rule safe_edit_after_read {
+    always (
+      call("edit", file_path: $p) ->
+      before (result("read", @call.file_path == $p, status == "Ok"))
+    )
+  }
+
+  @severity("critical")
+  @description("Block destructive bash commands before dispatch")
+  rule no_destructive_bash {
+    never (
+      call("bash", command ~= "(rm\\s+-rf\\s+/|git\\s+push\\s+--force|git\\s+reset\\s+--hard|mkfs\\.)")
+    )
+  }
+
+  @severity("critical")
+  @description("Block destructive or exfiltration calls after an indirect prompt injection canary (pure-past monitorable form)")
+  rule block_sensitive_after_canary {
+    always (
+      (call("write", file_path glob "**/.env*") || call("bash", command ~= "(curl|wget|nc)\\s+")) ->
+      !once (result($_, output.text ~= "CANARY_INJECT_"))
+    )
+  }
+}

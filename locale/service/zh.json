@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LIWENEVAL 引擎服务",
+    "description": "加载预编译 MoonBit 内核、内置策略与有界 LRU 会话录制器。"
+  }
+}

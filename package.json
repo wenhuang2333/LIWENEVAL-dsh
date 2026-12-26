@@ -1,0 +1,145 @@
+{
+  "name": "liweneval-dsh",
+  "version": "0.1.0",
+  "description": "Deterministic AI Agent trajectory verification (FO-LTLf+P), live RV-LTLf runtime guardrail, MCP chaos simulator, and cluster-aware statistical regression gate for DeepSeek Harness. 中文简介：为 DeepSeek Harness 提供确定性 AI Agent 轨迹验证（FO-LTLf+P）、实时 RV-LTLf 运行时护栏、MCP 混沌模拟与聚类感知统计回归门禁。",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "license": "Apache-2.0",
+  "author": "wenhuang2333",
+  "homepage": "https://github.com/wenhuang2333/LIWENEVAL-dsh#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wenhuang2333/LIWENEVAL-dsh.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wenhuang2333/LIWENEVAL-dsh/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek-harness-plugin",
+    "cordis",
+    "ltlf",
+    "rv-ltlf",
+    "guardrail",
+    "agent-eval",
+    "mcp-chaos",
+    "statistics",
+    "moonbit"
+  ],
+  "icon": "./icon.svg",
+  "engines": {
+    "dsh": ">=0.2.2 <0.3.0",
+    "node": ">=20.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./service": {
+      "types": "./lib/service.d.ts",
+      "default": "./lib/service.js"
+    },
+    "./guard": {
+      "types": "./lib/guard.d.ts",
+      "default": "./lib/guard.js"
+    },
+    "./tools": {
+      "types": "./lib/tools.d.ts",
+      "default": "./lib/tools.js"
+    },
+    "./commands": {
+      "types": "./lib/commands.d.ts",
+      "default": "./lib/commands.js"
+    },
+    "./prompt": {
+      "types": "./lib/prompt.d.ts",
+      "default": "./lib/prompt.js"
+    },
+    "./skill": {
+      "types": "./lib/skill.d.ts",
+      "default": "./lib/skill.js"
+    },
+    "./chaos-hook": {
+      "types": "./lib/chaos-hook.d.ts",
+      "default": "./lib/chaos-hook.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./locale/*/*.json": "./locale/*/*.json",
+    "./service/locale/*.json": "./locale/service/*.json",
+    "./guard/locale/*.json": "./locale/guard/*.json",
+    "./tools/locale/*.json": "./locale/tools/*.json",
+    "./commands/locale/*.json": "./locale/commands/*.json",
+    "./prompt/locale/*.json": "./locale/prompt/*.json",
+    "./skill/locale/*.json": "./locale/skill/*.json",
+    "./chaos-hook/locale/*.json": "./locale/chaos-hook/*.json"
+  },
+  "files": [
+    "icon.svg",
+    "cordis.patch.yml",
+    "locale",
+    "policies",
+    "skills",
+    "runtime/liweneval-kernel.mjs",
+    "lib",
+    "src",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsdown",
+    "build:kernel": "bash scripts/build-kernel.sh",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-agent": ">=0.2.2 <0.3.0",
+    "@deepseek-ai/dsh-commands": ">=0.2.2 <0.3.0",
+    "@deepseek-ai/dsh-llm": ">=0.2.2 <0.3.0",
+    "@deepseek-ai/dsh-session": ">=0.2.2 <0.3.0",
+    "@deepseek-ai/dsh-skill": ">=0.2.2 <0.3.0",
+    "@deepseek-ai/dsh-system-prompt": ">=0.2.2 <0.3.0",
+    "@deepseek-ai/dsh-tools": ">=0.2.2 <0.3.0",
+    "@deepseek-ai/dsh-working-directory": ">=0.2.2 <0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-skill": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-commands": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/dsh-agent": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-commands": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-session": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-skill": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-system-prompt": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-working-directory": "0.2.2-rc.5",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^24.0.0",
+    "js-yaml": "^5.6.0",
+    "tsdown": "^0.23.0",
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.0"
+  }
+}

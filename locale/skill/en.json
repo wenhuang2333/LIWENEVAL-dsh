@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LIWENEVAL Verify Skill",
+    "description": "Bundled workflow skill for authoring .ltlf policies and triaging agent regressions."
+  }
+}

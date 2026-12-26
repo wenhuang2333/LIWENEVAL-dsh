@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LIWENEVAL Verificación y Guardrail",
+    "description": "Verificación determinista FO-LTLf+P de trayectorias, guardrail RV-LTLf, simulador de caos MCP y compuertas estadísticas por clúster para DeepSeek Harness."
+  }
+}

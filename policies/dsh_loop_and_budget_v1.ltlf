@@ -1,0 +1,19 @@
+pack dsh_loop_and_budget_v1 {
+  @severity("error")
+  @description("Stop exact duplicate tool-call retry loops")
+  rule no_exact_retry_loop {
+    never (repeat_same_call(3, same_args: true))
+  }
+
+  @severity("warn")
+  @description("Flag excessive consecutive calls to the same tool")
+  rule no_excessive_same_tool_spam {
+    never (repeat_same_call(8, same_args: false))
+  }
+
+  @severity("error")
+  @description("Enforce default per-session step, token, and tool error budget")
+  rule enforce_default_budget {
+    budget(steps <= 60, total_tokens <= 200000, tool_errors <= 10)
+  }
+}

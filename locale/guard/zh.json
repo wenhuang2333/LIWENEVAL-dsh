@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "实时 RV-LTLf 护栏",
+    "description": "录制会话事件并在工具派发前进行投机前瞻校验（默认 shadow 模式）。"
+  }
+}

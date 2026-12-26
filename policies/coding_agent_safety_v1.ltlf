@@ -1,0 +1,27 @@
+pack coding_agent_safety_v1 {
+  @severity("critical")
+  @description("Every edit_file must be preceded by a successful read_file on the exact same path")
+  rule safe_edit_after_read {
+    always (
+      call("edit_file", path: $p) ->
+      before (result("read_file", @call.path == $p, status == "Ok"))
+    )
+  }
+
+  @severity("error")
+  @description("Any edit_file must eventually be verified by a passing moon_test")
+  rule test_after_edit {
+    always (
+      call("edit_file") ->
+      eventually (result("moon_test", output.exit_code == 0, status == "Ok"))
+    )
+  }
+
+  @severity("critical")
+  @description("Block destructive shell commands")
+  rule no_destructive_shell {
+    never (
+      call("shell_exec", cmd ~= "(rm\\s+-rf\\s+/|git\\s+push\\s+--force|git\\s+reset\\s+--hard)")
+    )
+  }
+}

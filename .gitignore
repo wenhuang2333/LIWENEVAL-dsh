@@ -1,0 +1,12 @@
+node_modules/
+coverage/
+_build/
+.mooncakes/
+.moon-cache/
+*.tgz
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+.vitest/
+pnpm-lock.yaml

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LIWENEVAL Верификация и Guardrail",
+    "description": "Детерминированная проверка траекторий FO-LTLf+P, онлайн-монитор RV-LTLf, симулятор хаоса MCP и кластерные статистические гейты для DeepSeek Harness."
+  }
+}

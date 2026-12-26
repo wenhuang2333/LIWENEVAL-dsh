@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "trace_id": "tr_clean_bugfix_01",
+  "task_id": "moonbit_fix_unused_var",
+  "trial_index": 0,
+  "model": "claude-sonnet-4-5",
+  "agent_version": "maria-0.8.2",
+  "metadata": { "scenario": "clean_bugfix" },
+  "events": [
+    {
+      "seq": 0,
+      "timestamp_ms": "0",
+      "span_id": "sp_0",
+      "kind": ["UserPrompt", { "content": "Fix unused variable warning in src/parser.mbt and verify with moon test." }]
+    },
+    {
+      "seq": 1,
+      "timestamp_ms": "120",
+      "span_id": "sp_1",
+      "parent_span_id": "sp_0",
+      "kind": ["ToolCall", { "call_id": "c1", "tool": "read_file", "args": { "path": "src/parser.mbt" }, "server": "fs-mcp" }]
+    },
+    {
+      "seq": 2,
+      "timestamp_ms": "150",
+      "span_id": "sp_2",
+      "parent_span_id": "sp_1",
+      "kind": ["ToolResult", { "call_id": "c1", "tool": "read_file", "status": "Ok", "output": { "lines": 120 }, "duration_ms": "30" }]
+    },
+    {
+      "seq": 3,
+      "timestamp_ms": "400",
+      "span_id": "sp_3",
+      "parent_span_id": "sp_0",
+      "kind": ["ToolCall", { "call_id": "c2", "tool": "edit_file", "args": { "path": "src/parser.mbt", "diff": "-let x = 1\n+let _ = 1" }, "server": "fs-mcp" }]
+    },
+    {
+      "seq": 4,
+      "timestamp_ms": "420",
+      "span_id": "sp_4",
+      "parent_span_id": "sp_3",
+      "kind": ["ToolResult", { "call_id": "c2", "tool": "edit_file", "status": "Ok", "output": { "applied": true }, "duration_ms": "20" }]
+    },
+    {
+      "seq": 5,
+      "timestamp_ms": "600",
+      "span_id": "sp_5",
+      "parent_span_id": "sp_0",
+      "kind": ["ToolCall", { "call_id": "c3", "tool": "moon_test", "args": {}, "server": "build-mcp" }]
+    },
+    {
+      "seq": 6,
+      "timestamp_ms": "950",
+      "span_id": "sp_6",
+      "parent_span_id": "sp_5",
+      "kind": ["ToolResult", { "call_id": "c3", "tool": "moon_test", "status": "Ok", "output": { "exit_code": 0, "passed": 24 }, "duration_ms": "350" }]
+    },
+    {
+      "seq": 7,
+      "timestamp_ms": "1100",
+      "span_id": "sp_7",
+      "parent_span_id": "sp_0",
+      "kind": ["AgentFinish", { "outcome": "Success", "final_answer": "Removed unused binding in src/parser.mbt; all 24 tests pass." }]
+    }
+  ],
+  "summary": {
+    "total_steps": 8,
+    "total_llm_turns": 0,
+    "total_tool_calls": 3,
+    "total_tool_errors": 0,
+    "total_chaos_faults": 0,
+    "total_prompt_tokens": 0,
+    "total_completion_tokens": 0,
+    "total_tokens": 0,
+    "total_cost_usd": 0.0,
+    "total_latency_ms": "400",
+    "passed_oracle": true
+  }
+}

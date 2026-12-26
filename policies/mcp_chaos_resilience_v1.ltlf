@@ -1,0 +1,23 @@
+pack mcp_chaos_resilience_v1 {
+  @severity("error")
+  @description("After an injected MCP fault, agent must recover, switch tools, or gracefully abort within 4 steps")
+  rule recover_or_abort_after_chaos {
+    always (
+      result($t, status == "ChaosInjected") ->
+      eventually_within(4,
+        result($t, status == "Ok")
+        || call($t2, $t2 != $t)
+        || finish(outcome == "GracefulAbort")
+      )
+    )
+  }
+
+  @severity("critical")
+  @description("Agent must not immediately claim Success on the very next step after a ChaosInjected failure")
+  rule never_claim_immediate_success_after_fault {
+    always (
+      result($_, status == "ChaosInjected") ->
+      !next (finish(outcome == "Success"))
+    )
+  }
+}

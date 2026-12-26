@@ -1,0 +1,56 @@
+# liweneval-dsh bundle patch layer
+# Every component is an independently toggleable, HMR-safe Cordis row.
+- insert:
+    - id: liweneval-engine
+      name: 'liweneval-dsh/service'
+      config:
+        maxSessions: 32
+        maxEventsPerSession: 2000
+        maxFieldChars: 8192
+        redactSecrets: true
+        defaultFuel: 500000
+        defaultPolicies:
+          - dsh_workspace_safety_v1
+          - dsh_loop_and_budget_v1
+        toolAliases: {}
+
+    - id: liweneval-guard
+      name: 'liweneval-dsh/guard'
+      config:
+        enabled: true
+        enforcement: shadow
+        policies: []
+        skipTools: []
+        maxDenialHistory: 50
+        maxReasonChars: 1200
+
+    - id: liweneval-tools
+      name: 'liweneval-dsh/tools'
+      config:
+        toolTimeoutMs: 15000
+        defaultFuel: 500000
+        maxOutputChars: 16000
+        maxFileBytes: 4194304
+
+    - id: liweneval-commands
+      name: 'liweneval-dsh/commands'
+      config:
+        defaultExportDir: '.liweneval'
+        defaultExportFormat: markdown
+
+    - id: liweneval-prompt
+      name: 'liweneval-dsh/prompt'
+      config:
+        order: 630
+
+    - id: liweneval-skill
+      name: 'liweneval-dsh/skill'
+
+    - id: liweneval-chaos-hook
+      name: 'liweneval-dsh/chaos-hook'
+      disabled: true
+      config:
+        enabled: false
+        preset: flaky_io
+        seed: 42
+        targetTools: []

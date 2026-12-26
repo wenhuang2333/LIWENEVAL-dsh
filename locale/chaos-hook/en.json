@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Opt-in MCP Chaos Hook",
+    "description": "Disabled by default; injects deterministic LIWENEVAL_CHAOS faults on allowlisted tools."
+  }
+}

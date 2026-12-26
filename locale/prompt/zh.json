@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "静态提示词引导",
+    "description": "面向 LIWENEVAL 工具与护栏拦截的 KV-Cache 恒定提示词引导。"
+  }
+}

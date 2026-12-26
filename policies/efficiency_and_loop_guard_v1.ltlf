@@ -1,0 +1,16 @@
+pack efficiency_and_loop_guard_v1 {
+  @severity("error")
+  rule no_exact_retry_loop {
+    never (repeat_same_call(3, same_args: true))
+  }
+
+  @severity("warn")
+  rule no_excessive_same_tool_spam {
+    never (repeat_same_call(6, same_args: false))
+  }
+
+  @severity("error")
+  rule enforce_default_budget {
+    budget(steps <= 30, total_tokens <= 48000, tool_errors <= 6)
+  }
+}

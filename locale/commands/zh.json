@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LIWENEVAL 斜杠命令",
+    "description": "八个零模型 Token 的人类命令，用于审计、切换策略与导出报告。"
+  }
+}
