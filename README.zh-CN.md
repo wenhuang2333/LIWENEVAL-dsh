@@ -8,9 +8,31 @@
 
 ## 安装
 
+### 方式一：通过 npm 直接安装（推荐，注意包名必须全小写）
+
 ```bash
-# 直接从 GitHub 安装
+dsh plugin --profile web add liweneval-dsh
+```
+
+> **提示**：npm 与 DeepSeek Harness 包名校验强制要求**全小写**（`liweneval-dsh`）。若输入大写 `LIWENEVAL-dsh` 会报错 `not a package name the registry accepts`。
+
+### 方式二：在 DSH Discover 插件市场搜索安装
+
+1. 在 DeepSeek Harness 中打开 **插件 → 实验性插件**，开启 **自定义插件索引**。
+2. 打开 **插件 → 发现 → 添加索引源**，填入：
+   ```text
+   https://raw.githubusercontent.com/wenhuang2333/LIWENEVAL-dsh/market/index.json
+   ```
+3. 搜索 **`liweneval-dsh`** 或 **`LIWENEVAL`** 点击安装。
+
+### 方式三：从 GitHub 或本地目录安装
+
+```bash
+# 直接从 GitHub 安装（零构建脚本，已预编译 ESM 与 MoonBit 内核）
 dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh
+
+# 指定发布标签
+dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh#v0.1.1
 
 # 或从本地目录安装
 dsh plugin --profile web add /path/to/LIWENEVAL-dsh

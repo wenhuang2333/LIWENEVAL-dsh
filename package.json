@@ -1,6 +1,6 @@
 {
   "name": "liweneval-dsh",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Deterministic AI Agent trajectory verification (FO-LTLf+P), live RV-LTLf runtime guardrail, MCP chaos simulator, and cluster-aware statistical regression gate for DeepSeek Harness. 中文简介：为 DeepSeek Harness 提供确定性 AI Agent 轨迹验证（FO-LTLf+P）、实时 RV-LTLf 运行时护栏、MCP 混沌模拟与聚类感知统计回归门禁。",
   "type": "module",
   "main": "lib/index.js",
@@ -97,6 +97,10 @@
     "LICENSE"
   ],
   "sideEffects": false,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "scripts": {
     "build": "tsdown",
     "build:kernel": "bash scripts/build-kernel.sh",

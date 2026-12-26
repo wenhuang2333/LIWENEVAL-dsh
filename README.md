@@ -8,9 +8,31 @@ English | [简体中文](README.zh-CN.md)
 
 ## Install
 
+### Option 1: Install from npm (recommended — lowercase package name!)
+
 ```bash
-# Install directly from GitHub
+dsh plugin --profile web add liweneval-dsh
+```
+
+> **Note:** npm and DeepSeek Harness require **lowercase** package names (`liweneval-dsh`, not `LIWENEVAL-dsh`). Typing uppercase `LIWENEVAL-dsh` in the package input triggers `not a package name the registry accepts`.
+
+### Option 2: Search & install from DSH Discover (Plugin Market)
+
+1. In DeepSeek Harness, open **Plugins → Experimental plugins** and enable **Custom plugin indexes**.
+2. Open **Plugins → Discover → Add index source** and add:
+   ```text
+   https://raw.githubusercontent.com/wenhuang2333/LIWENEVAL-dsh/market/index.json
+   ```
+3. Search for **`liweneval-dsh`** (or **`LIWENEVAL`**) and click **Install**.
+
+### Option 3: Install directly from GitHub or local checkout
+
+```bash
+# Latest main (zero build scripts required; prebuilt ESM + MoonBit kernel included)
 dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh
+
+# Pin a specific release tag
+dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh#v0.1.1
 
 # Or from a local checkout
 dsh plugin --profile web add /path/to/LIWENEVAL-dsh

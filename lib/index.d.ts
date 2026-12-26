@@ -76,7 +76,7 @@ export declare class SessionRecorder {
   listSummaries(fallbackMode?: GuardMode): readonly SessionSummary[];
 }
 export declare const PACKAGE_NAME = "liweneval-dsh";
-export declare const PACKAGE_VERSION = "0.1.0";
+export declare const PACKAGE_VERSION = "0.1.1";
 export declare const SERVICE_KEY = "liweneval";
 export declare const BUNDLE_ROW_IDS: {
   readonly service: "liweneval-engine";
