@@ -4,7 +4,7 @@
 
 ## 1. 目标与核心定位
 
-将 `LIWENEVAL` 制作成 DeepSeek Harness（`dsh`，基于 `@deepseek-ai/cordis ~4.1.0` 与 `@deepseek-ai/dsh-* >=0.2.2 <0.3.0`）的**原生一等插件包**（Bundle），并在此过程中**扩展**上游 CLI / 6 导出 Wasm 桥接所不具备的实时运行时能力。
+将 `LIWENEVAL` 制作成 DeepSeek Harness（`dsh`，基于 `@deepseek-ai/cordis ~4.1.0` 与 `@deepseek-ai/dsh-* >=0.2.2-rc.2 <0.3.0`）的**原生一等插件包**（Bundle），并在此过程中**扩展**上游 CLI / 6 导出 Wasm 桥接所不具备的实时运行时能力。
 
 它同时覆盖两个场景：
 
@@ -23,7 +23,7 @@
 
 ```mermaid
 flowchart TB
-  subgraph DSH["DeepSeek Harness Host (Cordis ~4.1.0, dsh >=0.2.2 <0.3.0)"]
+  subgraph DSH["DeepSeek Harness Host (Cordis ~4.1.0, dsh >=0.2.2-rc.2 <0.3.0)"]
     EV["session/event"]
     TG["tools.guard()"]
     TR["tools/result"]

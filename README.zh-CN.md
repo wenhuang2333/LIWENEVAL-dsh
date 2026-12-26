@@ -4,7 +4,7 @@
 
 **面向 DeepSeek Harness 的确定性 AI Agent 轨迹验证（`FO-LTLf+P`）、实时 RV-LTLf 运行时护栏、MCP 混沌模拟与聚类感知统计回归门禁插件。**
 
-`liweneval-dsh` 将纯 MoonBit 实现的 [LIWENEVAL](https://github.com/wenhuang2333/LIWENEVAL) 引擎以预编译、零依赖 ESM 内核（`runtime/liweneval-kernel.mjs`，**19 个导出函数**）直接嵌入 DeepSeek Harness（`dsh >=0.2.2 <0.3.0`）。安装无需外部二进制、无需联网、无需构建脚本，也无需安装 MoonBit 工具链。
+`liweneval-dsh` 将纯 MoonBit 实现的 [LIWENEVAL](https://github.com/wenhuang2333/LIWENEVAL) 引擎以预编译、零依赖 ESM 内核（`runtime/liweneval-kernel.mjs`，**19 个导出函数**）直接嵌入 DeepSeek Harness（`dsh >=0.2.2-rc.2 <0.3.0`）。安装无需外部二进制、无需联网、无需构建脚本，也无需安装 MoonBit 工具链。
 
 ## 安装
 
@@ -32,13 +32,13 @@ dsh plugin --profile web add liweneval-dsh
 dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh
 
 # 指定发布标签
-dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh#v0.1.1
+dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh#v0.1.2
 
 # 或从本地目录安装
 dsh plugin --profile web add /path/to/LIWENEVAL-dsh
 ```
 
-环境要求：DeepSeek Harness `>=0.2.2 <0.3.0`，Node.js `>=20`。
+环境要求：DeepSeek Harness `>=0.2.2-rc.2 <0.3.0`，Node.js `>=20`。
 
 ## 相比上游 CLI / Wasm 桥接的核心扩展
 

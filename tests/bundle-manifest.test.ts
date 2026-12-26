@@ -11,6 +11,7 @@ describe('bundle manifest, locales, policies, and prebuilt artifacts', () => {
   it('declares valid package.json exports, files, and dsh bundle patch', () => {
     const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
     expect(pkg.name).toBe('liweneval-dsh')
+    expect(pkg.engines?.dsh).toBe('>=0.2.2-rc.2 <0.3.0')
     expect(pkg.dsh?.bundle?.patch).toBe('./cordis.patch.yml')
     expect(existsSync(path.join(ROOT, 'icon.svg'))).toBe(true)
     expect(existsSync(path.join(ROOT, 'runtime/liweneval-kernel.mjs'))).toBe(true)

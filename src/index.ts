@@ -21,7 +21,7 @@ export { loadKernelModule, KERNEL_EXPORTS } from './backends/moonbit-js.js'
 export { default as LiwenEvalService } from './service.js'
 
 export const PACKAGE_NAME = 'liweneval-dsh'
-export const PACKAGE_VERSION = '0.1.1'
+export const PACKAGE_VERSION = '0.1.2'
 export const SERVICE_KEY = 'liweneval'
 
 export const BUNDLE_ROW_IDS = {

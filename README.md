@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md)
 
 **Deterministic AI Agent trajectory verification (`FO-LTLf+P`), live RV-LTLf runtime guardrail, MCP chaos simulator, and cluster-aware statistical regression gate for DeepSeek Harness.**
 
-`liweneval-dsh` embeds the pure MoonBit [LIWENEVAL](https://github.com/wenhuang2333/LIWENEVAL) engine directly inside DeepSeek Harness (`dsh >=0.2.2 <0.3.0`) as a prebuilt, zero-dependency ESM kernel (`runtime/liweneval-kernel.mjs`, **19 exported functions**). No external binary, no network access, no postinstall scripts, and no MoonBit toolchain required to install.
+`liweneval-dsh` embeds the pure MoonBit [LIWENEVAL](https://github.com/wenhuang2333/LIWENEVAL) engine directly inside DeepSeek Harness (`dsh >=0.2.2-rc.2 <0.3.0`) as a prebuilt, zero-dependency ESM kernel (`runtime/liweneval-kernel.mjs`, **19 exported functions**). No external binary, no network access, no postinstall scripts, and no MoonBit toolchain required to install.
 
 ## Install
 
@@ -32,13 +32,13 @@ dsh plugin --profile web add liweneval-dsh
 dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh
 
 # Pin a specific release tag
-dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh#v0.1.1
+dsh plugin --profile web add github:wenhuang2333/LIWENEVAL-dsh#v0.1.2
 
 # Or from a local checkout
 dsh plugin --profile web add /path/to/LIWENEVAL-dsh
 ```
 
-Requires DeepSeek Harness `>=0.2.2 <0.3.0` and Node.js `>=20`.
+Requires DeepSeek Harness `>=0.2.2-rc.2 <0.3.0` and Node.js `>=20`.
 
 ## Key Extensions Over Base LIWENEVAL CLI / Wasm
 
